@@ -5,7 +5,8 @@ nav.innerHTML = `
   <p><strong>Tom Rottier</strong></p>
   <a href="${root}index.html">about</a>
   <a href="${root}research.html">research</a>
-  <a href="${root}cv.pdf">cv</a>
+  <a href="${root}publications.html">publications</a>
+  <a href="https://tomrottier.com/cv/cv.pdf" target="_blank">cv</a>
   <a href="https://github.com/tomrottier">github</a>
   <a href="mailto:tomrottier@outlook.com">email</a>
 `;
