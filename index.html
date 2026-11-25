@@ -1,105 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Following tutorial video from Udemy, Jordan Hudgens https://www.youtube.com/watch?v=5bMdjkfvONE&ab_channel=Udemy -->
 
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tom Rottier</title>
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-
+  <link rel="icon" href="images/favicon.ico">
+  <!-- <link rel="stylesheet" href="styles.css"> -->
 </head>
 
 <body>
-  <div class="container">
 
-    <!-- Navigation pane-->
-    <div class="nav-wrapper">
-      <div class="left-side">
-        <div class="nav-link-wrapper active-nav-link">
-          <a href="/">Home</a>
-        </div>
-        <div class="nav-link-wrapper">
-          <a href="about.html">About</a>
-        </div>
-      </div>
-      <div class="right-side">
-        <div class="nav-name">
-          <div>Tom Rottier</div>
-        </div>
-      </div>
-    </div>
+  <script src="nav.js"></script>
 
-    <!-- Content -->
-    <div class="content-wrapper">
-      <div class="portfolio-items-wrapper">
+  <main>
+    <h1>about</h1>
 
-        <!-- Sprinting model -->
-        <div class="portfolio-item-wrapper">
-          <a href="SprintingModel">
-            <div class="portfolio-img-background" style="background-image:url(images/model400.png)"></div>
-            <div class="subtitle">
-              sprinting model
-            </div>
-          </a>
-        </div>
+    <section>
+        <p> current role, interests, etc...</p>
+    </section>
 
-        <!-- Visualisations -->
-        <div class="portfolio-item-wrapper">
-          <a href="Visualisations">
-            <div class="portfolio-img-background" style="background-image: url(images/fern_400.png);"></div>
-            <div class="subtitle">
-              visualisations
-            </div>
-          </a>
-        </div>
-
-        <!-- Spring mass model -->
-        <div class="portfolio-item-wrapper">
-          <a href="Visualisations/diagrams/smm_sim">
-            <div class="portfolio-img-background" style="background-image: url(images/SpringMassModel_400.png);"></div>
-            <div class="subtitle">
-              spring mass model simulation
-            </div>
-          </a>
-        </div>
-
-        <!-- Muscle models -->
-        <div class="portfolio-item-wrapper">
-          <a href="muscle-model">
-            <div class="portfolio-img-background" style="background-image: url(images/muscle_model.png);"></div>
-            <div class="subtitle">
-              muscle models
-            </div>
-          </a>
-        </div>
-
-
-      </div>
-    </div>
+  </main>
 
 </body>
-
-<script>
-  const portfolioItems = document.querySelectorAll('.portfolio-item-wrapper');
-
-  portfolioItems.forEach(portfolioItem => {
-    portfolioItem.addEventListener('mouseover', () => {
-      let temp = portfolioItem.childNodes[1].childNodes[1];
-      temp.classList.add('img-darken');
-      // portfolioItem.classList.add('img-darken');
-    })
-  })
-
-  portfolioItems.forEach(portfolioItem => {
-    portfolioItem.addEventListener('mouseout', () => {
-      let temp = portfolioItem.childNodes[1].childNodes[1];
-      temp.classList.remove('img-darken');
-      // portfolioItem.classList.remove('img-darken');
-    })
-  })
-
-</script>
 
 </html>
