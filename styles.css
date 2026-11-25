@@ -1,0 +1,9 @@
+body {
+  display: flex;
+  gap: 2rem;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+}
