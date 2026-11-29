@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media | Tom Rottier</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <script src="nav.js"></script>
+
+  <main>
+    <h1>media</h1>
+    <ul id="media"></ul>
+  </main>
+
+  <script>
+    // Subset of ids from media.json to display, in order (leave empty [] to show all)
+    const selected = [
+      "physics-world",
+      "rte-radio-1",
+      "times-of-india",
+      "guardian",
+    ];
+
+    fetch("https://tomrottier.com/cv/media.json")
+      .then(response => {
+        if (!response.ok) throw new Error(response.statusText);
+        return response.json();
+      })
+      .then(items => {
+        const byId = Object.fromEntries(items.map(item => [item.id, item]));
+        const toShow = selected.length ? selected.map(id => byId[id]).filter(Boolean) : items;
+        const list = document.getElementById("media");
+
+        for (const item of toShow) {
+          const li = document.createElement("li");
+
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = item.title;
+
+          li.append(link, ` — ${item.outlet} (${item.date})`);
+          list.appendChild(li);
+        }
+      })
+      .catch(() => {
+        document.getElementById("media").innerHTML = "<li>Could not load media.</li>";
+      });
+  </script>
+
+</body>
+
+</html>
